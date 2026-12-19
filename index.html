@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tes Tipe Healing & Liburan</title>
+<meta name="description" content="Tes 20 soal untuk tahu gaya healing dan liburan kamu: Pencari Sunyi, Pemburu Kafe, Pejalan Pantai, atau Penjelajah Kota.">
+<meta name="theme-color" content="#0d9488">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root { --txt:#1f2937; --mut:#6b7280; --garis:#e5e7eb; --biru:#0d9488; --bg:#ffffff; --kartu:#f9fafb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--txt); background:var(--bg); line-height:1.6; }
+  header, main, footer { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 24px; }
+  h1 { font-size: 24px; margin: 8px 0 4px; font-weight: 600; }
+  h2 { font-size: 18px; margin: 20px 0 8px; font-weight: 600; }
+  h3 { font-size: 17px; margin: 12px 0 4px; }
+  p { margin: 8px 0; }
+  .mut { color: var(--mut); font-size: 14px; }
+  .kartu { background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .btn { display:inline-block; border:1px solid var(--garis); background:#fff; color:var(--txt); border-radius:10px; padding:10px 16px; font-size:15px; cursor:pointer; text-decoration:none; font-family:inherit; }
+  .btn.utama { background: var(--biru); border-color: var(--biru); color:#fff; font-weight:600; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .masukan { border:1px solid var(--garis); border-radius:10px; padding:9px 12px; font-size:15px; font-family:inherit; width:100%; max-width:220px; }
+  .opsi { display:grid; gap:8px; margin-top:12px; }
+  .opsi button { text-align:left; border:1px solid var(--garis); background:#fff; border-radius:10px; padding:12px 14px; font-size:15px; cursor:pointer; font-family:inherit; color:var(--txt); }
+  .opsi button:hover { border-color: var(--biru); }
+  .opsi button.pilih { border:2px solid var(--biru); background:#f0fdfa; }
+  .progres { height: 8px; background: var(--garis); border-radius: 999px; overflow: hidden; margin: 12px 0; }
+  .progres i { display:block; height:100%; background: var(--biru); width:0; transition: width .2s; }
+  .bar { height: 10px; background: var(--garis); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .bar i { display:block; height:100%; }
+  .baris { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .nav { display:flex; justify-content:space-between; gap:8px; margin-top:16px; flex-wrap:wrap; }
+  .sembunyi { display:none !important; }
+  .tipe-baris { padding: 10px 0; border-bottom: 1px solid var(--garis); }
+  .tipe-baris:last-child { border-bottom: 0; }
+  .tipe-baris .judul { display:flex; justify-content:space-between; gap:8px; font-weight:600; }
+  .tips { margin: 6px 0 0 18px; padding:0; }
+  .tips li { margin: 4px 0; }
+  .analisa { padding: 12px 0; border-bottom: 1px solid var(--garis); }
+  .analisa:last-child { border-bottom: 0; }
+  .lencana { display:inline-block; font-size:12px; border-radius:999px; padding:2px 10px; margin-left:6px; vertical-align:middle; color:#fff; }
+  .pilihan { font-size:14px; color:var(--txt); margin:4px 0; }
+  .catatan { font-size:14px; color:var(--txt); background:#fff; border-left:3px solid var(--biru); padding:8px 12px; margin:6px 0 0; border-radius:0 8px 8px 0; }
+  .ringkas { font-size:16px; }
+  .share { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:12px; }
+  .btn.wa { background:#25d366; border-color:#25d366; color:#fff; font-weight:600; text-decoration:none; }
+  .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; border-radius:12px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .track::-webkit-scrollbar { display:none; }
+  .slide { flex:0 0 100%; scroll-snap-align:start; display:block; }
+  .slide img { width:100%; height:auto; display:block; border-radius:12px; }
+  .dots { display:flex; justify-content:center; gap:8px; margin-top:10px; }
+  .dots button { width:10px; height:10px; border-radius:50%; border:0; padding:0; background:#cbd5e1; cursor:pointer; }
+  .dots button.on { background:var(--biru); }
+  footer { border-top: 1px solid var(--garis); margin-top: 32px; padding-top: 16px; padding-bottom: 32px; font-size: 14px; color: var(--mut); }
+  footer a { color: var(--biru); }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--txt); color:#fff; padding: 10px 14px; border-radius: 10px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tes Tipe Healing & Liburan</h1>
+  <p class="mut">20 soal. Pilih jawaban yang paling sesuai dengan kebiasaanmu yang sebenarnya, bukan yang ingin kamu lakukan.</p>
+</header>
+
+<main>
+  <!-- layar awal -->
+  <section id="mulai" class="kartu">
+    <p>Tes ini melihat <b>gaya healing dan liburanmu</b>. Hasilnya salah satu dari empat tipe: <b>Pencari Sunyi</b>, <b>Pemburu Kafe</b>, <b>Pejalan Pantai</b>, atau <b>Penjelajah Kota</b>. Setiap jawaban akan dijelaskan, jadi kamu tahu alasannya.</p>
+    <p class="mut">Tidak ada jawaban benar atau salah. Ini hanya hiburan untuk mengenali gaya liburanmu. Hasil hanya disimpan di perangkat ini. Tidak ada data yang dikirim ke server.</p>
+    <div class="nav">
+      <button class="btn utama" id="btnMulai">Mulai tes</button>
+    </div>
+    <div class="nav" style="margin-top:8px">
+      <input class="masukan" id="kodeCepat" type="text" autocomplete="off" placeholder="Kode lewati ke hasil">
+      <button class="btn" id="btnKode">Buka hasil</button>
+    </div>
+  </section>
+  <div class="kartu" style="padding:10px"><div class="carousel" id="kar1"></div><p class="mut" style="text-align:center;margin:6px 0 0;font-size:13px">Promosi · Amajing Labs</p></div>
+
+  <!-- layar soal -->
+  <section id="soal" class="sembunyi">
+    <div class="baris"><span class="mut" id="infoSoal"></span><span class="mut">Pilih satu jawaban</span></div>
+    <div class="progres"><i id="isiProgres"></i></div>
+    <div class="kartu">
+      <p id="teksSoal" style="font-size:17px;font-weight:600;margin:0"></p>
+      <div class="opsi" id="opsi"></div>
+    </div>
+    <div class="nav">
+      <button class="btn" id="btnPrev">← Sebelumnya</button>
+      <button class="btn utama" id="btnNext" disabled>Berikutnya →</button>
+    </div>
+  </section>
+
+  <!-- layar hasil -->
+  <section id="hasil" class="sembunyi">
+    <div class="kartu" style="text-align:center">
+      <div class="mut">Gaya liburanmu</div>
+      <div style="font-size:30px;font-weight:700;line-height:1.2" id="namaUtama"></div>
+      <p class="ringkas" id="ringkasUtama"></p>
+      <div class="mut" id="pendampingTeks"></div>
+    </div>
+
+    <h2>Seberapa kuat setiap tipe</h2>
+    <div class="kartu" id="daftarTipe"></div>
+
+    <h2>Tentang tipe kamu</h2>
+    <div class="kartu" id="detailUtama"></div>
+
+    <h2>Analisa jawabanmu</h2>
+    <p class="mut">Setiap jawaban punya penjelasan singkat. Tidak ada jawaban yang salah.</p>
+    <div class="kartu" id="analisa"></div>
+
+    <div class="kartu" style="text-align:center">
+      <b>Ajak teman mencoba tes ini</b>
+      <div class="share">
+        <button class="btn utama" id="btnShare">📤 Bagikan</button>
+        <a class="btn wa" id="btnWa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+        <button class="btn" id="btnSalinLink">Salin link</button>
+      </div>
+    </div>
+
+    <div class="kartu" style="padding:10px"><div class="carousel" id="kar2"></div><p class="mut" style="text-align:center;margin:6px 0 0;font-size:13px">Promosi · Amajing Labs</p></div>
+
+    <div class="nav">
+      <button class="btn" id="btnUlang">Ulangi tes</button>
+      <button class="btn" id="btnSalin">Salin hasil</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Dibuat oleh <b>Amajing Labs</b>.</p>
+  <p>
+    <a href="https://forms.gle/fZAtNMCwKqhQhgpKA" target="_blank" rel="noopener">💬 Kirim masukan</a> ·
+    <a href="https://saweria.co/amajinglabs" target="_blank" rel="noopener">☕ Traktir kopi</a>
+  </p>
+  <p>Tes ini hanya hiburan untuk mengenali gaya liburan, bukan rekomendasi tempat wisata resmi.</p>
+</footer>
+<div id="toast" class="sembunyi"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- data tipe ----------
+  // Kode: T = Pencari Sunyi, K = Pemburu Kafe, P = Pejalan Pantai, J = Penjelajah Kota
+  var TIPE = {
+    T: { nama: 'Pencari Sunyi', warna: '#0d9488',
+      ringkas: 'Kamu healing dengan ketenangan. Udara sejuk, alam, dan waktu tanpa keramaian membuatmu paling pulih.',
+      ciri: ['Suka tempat yang tenang dan jauh dari keramaian', 'Nyaman dengan alam, gunung, dan hutan', 'Mengisi ulang energi lewat waktu sendiri', 'Lebih suka perjalanan pelan'],
+      kuat: 'Kamu bisa menikmati hal kecil dan pulang dengan pikiran yang lebih jernih.',
+      perlu: 'Kadang terlalu sering menyendiri sampai melewatkan pengalaman bersama orang lain.',
+      tips: ['Coba satu malam di penginapan alam atau glamping yang tenang.', 'Bawa satu buku atau catatan untuk merenung.', 'Ajak satu teman yang juga suka suasana tenang.'] },
+    K: { nama: 'Pemburu Kafe', warna: '#b45309',
+      ringkas: 'Kamu healing dengan suasana. Kafe estetik, pemandangan bagus, dan momen foto membuatmu senang.',
+      ciri: ['Tertarik pada kafe dengan desain dan suasana yang bagus', 'Suka memotret dan membuat konten', 'Menikmati kopi dan obrolan santai', 'Mencari tempat yang nyaman untuk duduk lama'],
+      kuat: 'Kamu pandai menemukan tempat yang pas untuk bersantai dan berbagi suasana.',
+      perlu: 'Kadang lebih fokus pada tampilan tempat daripada pengalaman yang sebenarnya.',
+      tips: ['Cari kafe dengan view bagus di dekat rumah, lalu jadikan kebiasaan akhir pekan.', 'Sisihkan satu jam tanpa ponsel saat di kafe.', 'Catat tiga hal yang kamu nikmati di setiap tempat.'] },
+    P: { nama: 'Pejalan Pantai', warna: '#0ea5e9',
+      ringkas: 'Kamu healing di dekat air. Laut, matahari, dan suara ombak membuatmu lebih tenang dan segar.',
+      ciri: ['Suka pantai, danau, atau tepi air', 'Menikmati matahari dan angin laut', 'Santai dan tidak terlalu terikat jadwal', 'Senang berjalan di sepanjang pantai'],
+      kuat: 'Kamu mudah merasa nyaman di mana saja selama ada air dan waktu untuk bersantai.',
+      perlu: 'Musim dan cuaca bisa membuat rencanamu berubah. Perlu cadangan rencana.',
+      tips: ['Pilih pantai yang tidak terlalu ramai untuk akhir pekan.', 'Bawa tabir surya dan air minum, lalu pulang sebelum sore.', 'Coba satu aktivitas baru di air, misalnya snorkeling.'] },
+    J: { nama: 'Penjelajah Kota', warna: '#7c3aed',
+      ringkas: 'Kamu healing dengan jalan kaki di kota. Kuliner, museum, pasar, dan cerita di setiap sudut membuatmu bahagia.',
+      ciri: ['Suka mencoba kuliner lokal dan jajanan', 'Tertarik pada sejarah, seni, dan museum', 'Menikmati keramaian dan suasana kota', 'Senang menemukan tempat baru'],
+      kuat: 'Kamu cepat menemukan hal menarik di tempat asing dan mudah bergaul dengan suasana baru.',
+      perlu: 'Jadwal yang padat bisa membuatmu lelah. Liburan kota kadang terasa kurang istirahat.',
+      tips: ['Buat satu jalur jalan kaki dengan tiga titik tujuan saja.', 'Sisipkan satu hari kosong untuk benar-benar istirahat.', 'Catat kuliner favoritmu supaya bisa dicari lagi nanti.'] }
+  };
+  var URUT_TIPE = ['T', 'K', 'P', 'J'];
+
+  // ---------- 20 soal ----------
+  // Tiap soal: [teks, [[teks pilihan, kode tipe, penjelasan], ...4]]
+  var SOAL = [
+    ['Di akhir pekan yang kosong, kamu paling ingin?', [
+      ['Duduk di tempat sunyi dengan udara sejuk.', 'T', 'Kamu mengisi tenaga lewat ketenangan. Itu ciri Pencari Sunyi.'],
+      ['Mencari kafe baru yang suasananya bagus.', 'K', 'Kamu menikmati suasana dan tempat yang nyaman. Itu ciri Pemburu Kafe.'],
+      ['Pergi ke pantai dan melihat laut.', 'P', 'Air dan matahari membuatmu merasa lebih segar. Itu ciri Pejalan Pantai.'],
+      ['Jalan-jalan ke pasar atau museum di kota.', 'J', 'Kamu suka mengeksplorasi dan menemukan cerita baru. Itu ciri Penjelajah Kota.']]],
+    ['Tempat menginap impianmu?', [
+      ['Glamping di tengah alam yang sejuk.', 'T', 'Kamu ingin dekat alam tapi tetap nyaman. Itu ciri Pencari Sunyi.'],
+      ['Hotel atau homestay dengan desain yang cantik.', 'K', 'Kamu memperhatikan estetika tempat tinggal. Itu ciri Pemburu Kafe.'],
+      ['Vila dekat pantai dengan balkon menghadap laut.', 'P', 'Kamu ingin bangun dengan pemandangan air. Itu ciri Pejalan Pantai.'],
+      ['Penginapan di tengah kota, dekat tempat makan.', 'J', 'Kamu ingin mudah berjalan ke mana-mana. Itu ciri Penjelajah Kota.']]],
+    ['Saat sedang stres, kamu biasanya ingin?', [
+      ['Diam dan menyendiri sebentar.', 'T', 'Kamu butuh sunyi untuk menenangkan pikiran. Itu ciri Pencari Sunyi.'],
+      ['Duduk di kafe favorit sambil minum sesuatu.', 'K', 'Suasana nyaman membantumu melepas penat. Itu ciri Pemburu Kafe.'],
+      ['Berjalan di tepi laut atau danau.', 'P', 'Air membuatmu merasa lebih ringan. Itu ciri Pejalan Pantai.'],
+      ['Keluar dan mencari hal baru di kota.', 'J', 'Kesibukan baru membuatmu terganggu dari masalah. Itu ciri Penjelajah Kota.']]],
+    ['Makanan yang paling kamu cari saat liburan?', [
+      ['Makanan sederhana yang dimasak di alam.', 'T', 'Kamu menikmati hal sederhana dan tenang. Itu ciri Pencari Sunyi.'],
+      ['Kopi dan kue di kafe dengan tampilan cantik.', 'K', 'Kamu menikmati pengalaman makan yang berkesan. Itu ciri Pemburu Kafe.'],
+      ['Ikan bakar atau seafood di tepi pantai.', 'P', 'Kamu suka menikmati makanan dengan pemandangan laut. Itu ciri Pejalan Pantai.'],
+      ['Jajanan kaki lima yang khas di kota.', 'J', 'Kamu suka mencoba rasa lokal dari banyak tempat. Itu ciri Penjelajah Kota.']]],
+    ['Foto liburanmu biasanya berisi?', [
+      ['Pemandangan gunung atau hutan yang sepi.', 'T', 'Kamu menangkap ketenangan dalam gambar. Itu ciri Pencari Sunyi.'],
+      ['Meja kafe dengan latar yang estetik.', 'K', 'Kamu suka momen yang tertata dan indah. Itu ciri Pemburu Kafe.'],
+      ['Matahari terbenam di atas laut.', 'P', 'Kamu mencari cahaya dan warna dari air. Itu ciri Pejalan Pantai.'],
+      ['Jalanan kota dan bangunan bersejarah.', 'J', 'Kamu suka cerita di balik tempat-tempat kota. Itu ciri Penjelajah Kota.']]],
+    ['Perjalanan ideal menurutmu?', [
+      ['Pelan dan tidak terburu-buru.', 'T', 'Kamu lebih menikmati proses daripada tujuan. Itu ciri Pencari Sunyi.'],
+      ['Singgah di banyak kafe sepanjang jalan.', 'K', 'Setiap pemberhentian adalah bagian dari liburan. Itu ciri Pemburu Kafe.'],
+      ['Ada waktu santai di dekat air.', 'P', 'Kamu ingin ada momen bersantai di pinggir laut. Itu ciri Pejalan Pantai.'],
+      ['Penuh rencana: tempat, kuliner, dan museum.', 'J', 'Kamu ingin banyak hal menarik dalam satu perjalanan. Itu ciri Penjelajah Kota.']]],
+    ['Kamu pulang dari liburan dengan perasaan?', [
+      ['Tenang dan lebih damai.', 'T', 'Liburanmu terasa menyembuhkan dan menenangkan. Itu ciri Pencari Sunyi.'],
+      ['Puas karena dapat banyak foto dan cerita.', 'K', 'Kamu menikmati momen yang bisa dikenang. Itu ciri Pemburu Kafe.'],
+      ['Segar dan kulit sedikit kecokelatan.', 'P', 'Kamu merasa diisi ulang oleh air dan matahari. Itu ciri Pejalan Pantai.'],
+      ['Kenyang dan punya banyak pengalaman baru.', 'J', 'Kamu merasa kaya oleh pengalaman kota. Itu ciri Penjelajah Kota.']]],
+    ['Suara yang paling menenangkan bagimu?', [
+      ['Suara angin di pepohonan.', 'T', 'Kamu tenang dengan suara alam. Itu ciri Pencari Sunyi.'],
+      ['Musik lembut di kafe.', 'K', 'Kamu suka suasana yang hangat dan ramah. Itu ciri Pemburu Kafe.'],
+      ['Deburan ombak.', 'P', 'Ombak membuatmu merasa rileks. Itu ciri Pejalan Pantai.'],
+      ['Keramaian pasar yang hidup.', 'J', 'Keramaian membuatmu merasa ada di tengah kehidupan. Itu ciri Penjelajah Kota.']]],
+    ['Saat memilih tujuan liburan, kamu lebih melihat?', [
+      ['Ketenangan dan jauhnya dari kebisingan.', 'T', 'Ketenangan adalah prioritas utamamu. Itu ciri Pencari Sunyi.'],
+      ['Tempat yang viral dan estetik.', 'K', 'Kamu tertarik pada tempat yang indah dan menarik. Itu ciri Pemburu Kafe.'],
+      ['Pantai atau danau yang bisa dinikmati.', 'P', 'Air adalah daya tarik utamamu. Itu ciri Pejalan Pantai.'],
+      ['Kota dengan banyak hal untuk dilihat.', 'J', 'Kamu ingin banyak pilihan kegiatan. Itu ciri Penjelajah Kota.']]],
+    ['Kegiatan yang paling kamu suka di tempat baru?', [
+      ['Berjalan santai di alam tanpa tujuan.', 'T', 'Kamu suka menikmati perjalanan tanpa tekanan. Itu ciri Pencari Sunyi.'],
+      ['Mencari spot foto dan kafe terbaik.', 'K', 'Kamu suka menemukan tempat terbaik di sekitar. Itu ciri Pemburu Kafe.'],
+      ['Duduk menatap laut sambil membaca.', 'P', 'Kamu suka momen diam di tepi air. Itu ciri Pejalan Pantai.'],
+      ['Ikut tur jalan kaki keliling kota.', 'J', 'Kamu suka belajar lewat pengalaman langsung. Itu ciri Penjelajah Kota.']]],
+    ['Bagaimana kamu membagi waktu saat liburan?', [
+      ['Sebagian besar untuk diri sendiri.', 'T', 'Waktu sendiri adalah bagian penting untukmu. Itu ciri Pencari Sunyi.'],
+      ['Sebagian besar untuk kafe dan jalan santai.', 'K', 'Kamu ingin menikmati suasana sepanjang hari. Itu ciri Pemburu Kafe.'],
+      ['Sebagian besar untuk berenang dan bersantai di pantai.', 'P', 'Kamu ingin banyak waktu dekat air. Itu ciri Pejalan Pantai.'],
+      ['Sebagian besar untuk menjelajah tempat baru.', 'J', 'Kamu ingin melihat sebanyak mungkin. Itu ciri Penjelajah Kota.']]],
+    ['Teman liburanmu yang ideal?', [
+      ['Yang tenang dan tidak banyak bicara.', 'T', 'Kamu nyaman dengan teman yang bisa diam bersama. Itu ciri Pencari Sunyi.'],
+      ['Yang suka makan enak dan foto-foto.', 'K', 'Kamu senang berbagi momen manis. Itu ciri Pemburu Kafe.'],
+      ['Yang santai dan suka main di air.', 'P', 'Kamu nyaman dengan teman yang bisa diajak bersantai. Itu ciri Pejalan Pantai.'],
+      ['Yang mau berkeliling dan mencoba segalanya.', 'J', 'Kamu senang punya teman yang antusias menjelajah. Itu ciri Penjelajah Kota.']]],
+    ['Saat tidak tahu mau ke mana, kamu?', [
+      ['Cari tempat yang paling tenang di peta.', 'T', 'Kamu mencari tempat yang bisa menenangkan. Itu ciri Pencari Sunyi.'],
+      ['Cari kafe baru dengan review bagus.', 'K', 'Kamu memilih tempat yang sudah teruji suasananya. Itu ciri Pemburu Kafe.'],
+      ['Pilih pantai terdekat.', 'P', 'Air selalu jadi pilihan pertamamu. Itu ciri Pejalan Pantai.'],
+      ['Jalan kaki ke pusat kota dan lihat apa yang ada.', 'J', 'Kamu suka menemukan sesuatu di jalan. Itu ciri Penjelajah Kota.']]],
+    ['Momen healing paling berkesan untukmu?', [
+      ['Bangun pagi di tengah alam yang sunyi.', 'T', 'Keheningan pagi membuatmu merasa pulih. Itu ciri Pencari Sunyi.'],
+      ['Ngobrol lama di kafe yang nyaman.', 'K', 'Suasana yang hangat membuatmu betah. Itu ciri Pemburu Kafe.'],
+      ['Melihat matahari terbit dari tepi laut.', 'P', 'Laut membuatmu merasa bebas. Itu ciri Pejalan Pantai.'],
+      ['Menemukan jajanan atau tempat sejarah yang tidak terduga.', 'J', 'Penemuan kecil di kota membuatmu bahagia. Itu ciri Penjelajah Kota.']]],
+    ['Kalau harus pilih satu oleh-oleh, kamu pilih?', [
+      ['Sesuatu yang sederhana dan punya cerita.', 'T', 'Kamu menghargai kenangan yang tenang. Itu ciri Pencari Sunyi.'],
+      ['Kopi atau camilan dari kafe favoritmu.', 'K', 'Kamu suka membawa pulang rasa dari tempat yang kamu suka. Itu ciri Pemburu Kafe.'],
+      ['Kerang atau benda dari pantai.', 'P', 'Kamu suka membawa kenangan dari laut. Itu ciri Pejalan Pantai.'],
+      ['Makanan khas dari pasar lokal.', 'J', 'Kamu ingin membawa rasa kota pulang. Itu ciri Penjelajah Kota.']]],
+    ['Dalam satu hari liburan yang sempurna, kamu?', [
+      ['Tidak punya rencana, dan membiarkan hari berjalan.', 'T', 'Kamu suka ritme yang lambat. Itu ciri Pencari Sunyi.'],
+      ['Mulai dari sarapan kafe, lalu foto-foto.', 'K', 'Kamu menikmati hari yang tertata dengan indah. Itu ciri Pemburu Kafe.'],
+      ['Pagi di pantai, siang berenang, sore santai.', 'P', 'Kamu ingin hari yang penuh air dan matahari. Itu ciri Pejalan Pantai.'],
+      ['Keliling kota dari pagi sampai malam.', 'J', 'Kamu ingin hari yang penuh kegiatan. Itu ciri Penjelajah Kota.']]],
+    ['Yang paling kamu hindari saat liburan?', [
+      ['Keramaian dan antrean panjang.', 'T', 'Keramaian mengurangi ketenanganmu. Itu ciri Pencari Sunyi.'],
+      ['Tempat yang sepi dan tidak ada kopi.', 'K', 'Kamu butuh suasana yang nyaman. Itu ciri Pemburu Kafe.'],
+      ['Cuaca mendung dan tidak bisa ke pantai.', 'P', 'Kamu rindu air dan matahari. Itu ciri Pejalan Pantai.'],
+      ['Hari kosong tanpa kegiatan.', 'J', 'Kamu ingin liburan yang penuh pengalaman. Itu ciri Penjelajah Kota.']]],
+    ['Kalau bisa pindah ke suasana mana pun, kamu pilih?', [
+      ['Desa di kaki gunung.', 'T', 'Kamu ingin tinggal di tempat yang tenang. Itu ciri Pencari Sunyi.'],
+      ['Kota kecil dengan kafe-kafe cantik.', 'K', 'Kamu suka suasana hangat dan estetik. Itu ciri Pemburu Kafe.'],
+      ['Kota pesisir dengan laut di depan rumah.', 'P', 'Kamu ingin selalu dekat air. Itu ciri Pejalan Pantai.'],
+      ['Kota besar yang selalu hidup.', 'J', 'Kamu suka ritme kota yang aktif. Itu ciri Penjelajah Kota.']]],
+    ['Kalau bisa memilih cuaca saat liburan, kamu pilih?', [
+      ['Cerah dan sejuk di pegunungan.', 'T', 'Kamu suka suasana alam yang tenang. Itu ciri Pencari Sunyi.'],
+      ['Mendung hangat, sambil minum kopi di kafe.', 'K', 'Kamu menikmati suasana yang nyaman. Itu ciri Pemburu Kafe.'],
+      ['Panas terik di tepi pantai.', 'P', 'Kamu rindu matahari dan air. Itu ciri Pejalan Pantai.'],
+      ['Hujan ringan di kota sambil jalan kaki.', 'J', 'Kamu tetap menikmati kota dalam cuaca apa pun. Itu ciri Penjelajah Kota.']]],
+    ['Kalau ada jeda satu jam di perjalanan, kamu?', [
+      ['Duduk diam menikmati pemandangan hijau.', 'T', 'Kamu merasa pulih dalam ketenangan. Itu ciri Pencari Sunyi.'],
+      ['Mencari kafe untuk minum sesuatu.', 'K', 'Kamu suka berhenti sejenak di tempat yang nyaman. Itu ciri Pemburu Kafe.'],
+      ['Mencari tepi pantai terdekat.', 'P', 'Air selalu jadi pilihanmu. Itu ciri Pejalan Pantai.'],
+      ['Mencoba jajanan di pinggir jalan.', 'J', 'Kamu suka mencicipi hal lokal. Itu ciri Penjelajah Kota.']]]
+  ];
+  var KODE_CEPAT = 'LANGSUNG';
+  var SIMPAN = 'tesHealing.v1';
+  var NAMA_LABEL = ['a', 'b', 'c', 'd'];
+
+  // ---------- util ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function tampil(id, ya) { $(id).classList.toggle('sembunyi', !ya); }
+  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.remove('sembunyi'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.add('sembunyi'); }, 2200); }
+  function simpanJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function ambilJSON(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+
+  // Urutan pilihan diputar per soal supaya posisi jawaban tidak selalu sama.
+  function pilihanUrut(n) {
+    var o = SOAL[n][1], r = n % 4;
+    return o.slice(r).concat(o.slice(0, r));
+  }
+
+  // ---------- keadaan ----------
+  var jawab = new Array(SOAL.length).fill(null), i = 0;
+
+  function hitung() {
+    var skor = { T: 0, K: 0, P: 0, J: 0 };
+    jawab.forEach(function (k) { if (k) skor[k]++; });
+    var persen = {};
+    URUT_TIPE.forEach(function (k) { persen[k] = Math.round(skor[k] / SOAL.length * 100); });
+    var urut = URUT_TIPE.slice().sort(function (a, b) { return skor[b] - skor[a] || URUT_TIPE.indexOf(a) - URUT_TIPE.indexOf(b); });
+    var teratas = skor[urut[0]];
+    var seri = urut.filter(function (k) { return skor[k] === teratas; });
+    return { skor: skor, persen: persen, urut: urut, seri: seri };
+  }
+
+  // ---------- layar soal ----------
+  function tampilSoal() {
+    var s = SOAL[i];
+    $('infoSoal').textContent = 'Soal ' + (i + 1) + ' dari ' + SOAL.length;
+    $('isiProgres').style.width = ((i + (jawab[i] == null ? 0 : 1)) / SOAL.length * 100) + '%';
+    $('teksSoal').textContent = s[0];
+    var box = $('opsi'); box.innerHTML = '';
+    pilihanUrut(i).forEach(function (pl, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = NAMA_LABEL[k] + ') ' + pl[0];
+      if (jawab[i] === pl[1]) b.className = 'pilih';
+      b.onclick = function () { jawab[i] = pl[1]; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); };
+      box.appendChild(b);
+    });
+    $('btnPrev').disabled = i === 0;
+    $('btnNext').disabled = jawab[i] == null;
+    $('btnNext').textContent = i === SOAL.length - 1 ? 'Lihat hasil' : 'Berikutnya →';
+  }
+
+  function mulai(lanjut) {
+    if (!lanjut) { jawab = new Array(SOAL.length).fill(null); i = 0; }
+    tampil('mulai', false); tampil('hasil', false); tampil('soal', true);
+    tampilSoal();
+    window.scrollTo(0, 0);
+  }
+
+  $('btnMulai').onclick = function () { mulai(false); };
+  $('btnPrev').onclick = function () { if (i > 0) { i--; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); window.scrollTo(0, 0); } };
+  $('btnNext').onclick = function () {
+    if (jawab[i] == null) return;
+    if (i < SOAL.length - 1) { i++; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); window.scrollTo(0, 0); }
+    else tampilHasil();
+  };
+
+  // kode cepat: isi jawaban acak lalu langsung ke hasil (untuk melihat tampilan hasil)
+  $('btnKode').onclick = function () {
+    if ($('kodeCepat').value.trim().toUpperCase() !== KODE_CEPAT) return toast('Kode tidak dikenal.');
+    jawab = SOAL.map(function () { return URUT_TIPE[Math.floor(Math.random() * 4)]; });
+    i = SOAL.length - 1;
+    simpanJSON(SIMPAN, { jawab: jawab, i: i });
+    tampilHasil();
+  };
+
+  // ---------- analisa per jawaban ----------
+  function tulisPenjelasan(n) {
+    var k = jawab[n];
+    return SOAL[n][1].filter(function (x) { return x[1] === k; })[0];
+  }
+
+  function tampilAnalisa() {
+    var html = '';
+    SOAL.forEach(function (s, n) {
+      var pl = tulisPenjelasan(n);
+      if (!pl) return;
+      var t = TIPE[pl[1]];
+      html += '<div class="analisa"><b>Soal ' + (n + 1) + '</b>' +
+        '<span class="lencana" style="background:' + t.warna + '">' + esc(t.nama) + '</span>' +
+        '<p class="mut" style="margin:6px 0 0">' + esc(s[0]) + '</p>' +
+        '<p class="pilihan">Kamu memilih: <b>' + esc(pl[0]) + '</b></p>' +
+        '<div class="catatan">' + esc(pl[2]) + '</div></div>';
+    });
+    $('analisa').innerHTML = html;
+  }
+
+  // ---------- layar hasil ----------
+  function tampilHasil() {
+    var h = hitung();
+    simpanJSON(SIMPAN + '.hasil', { skor: h.skor, waktu: Date.now() });
+    tampil('soal', false); tampil('hasil', true);
+
+    var utama = TIPE[h.urut[0]];
+    if (h.seri.length > 1) {
+      $('namaUtama').textContent = h.seri.map(function (k) { return TIPE[k].nama; }).join(' & ');
+      $('ringkasUtama').textContent = 'Gaya liburanmu seimbang. Kamu suka beberapa gaya sekaligus, dan jawaban di bawah menunjukkan bagian mana yang paling kuat.';
+      $('pendampingTeks').textContent = '';
+    } else {
+      $('namaUtama').textContent = utama.nama;
+      $('ringkasUtama').textContent = utama.ringkas;
+      var kedua = h.urut[1];
+      $('pendampingTeks').textContent = h.skor[kedua] > 0 && h.skor[kedua] !== h.skor[h.urut[0]]
+        ? 'Tipe pendamping: ' + TIPE[kedua].nama + ' (' + h.persen[kedua] + '%)'
+        : '';
+    }
+
+    var daftar = '';
+    URUT_TIPE.forEach(function (k) {
+      var t = TIPE[k];
+      daftar += '<div class="tipe-baris"><div class="judul"><span>' + t.nama + '</span><span>' + h.skor[k] + ' dari ' + SOAL.length + ' jawaban · ' + h.persen[k] + '%</span></div>' +
+        '<div class="bar"><i style="width:' + h.persen[k] + '%;background:' + t.warna + '"></i></div></div>';
+    });
+    $('daftarTipe').innerHTML = daftar;
+
+    var tampilkan = h.seri.length > 1 ? h.seri : [h.urut[0]];
+    $('detailUtama').innerHTML = tampilkan.map(function (k) {
+      var t = TIPE[k];
+      return '<h3 style="color:' + t.warna + '">' + t.nama + '</h3>' +
+        '<p><b>Ciri-ciri:</b></p><ul class="tips">' + t.ciri.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+        '<p><b>Kekuatanmu:</b> ' + esc(t.kuat) + '</p>' +
+        '<p><b>Yang perlu diperhatikan:</b> ' + esc(t.perlu) + '</p>' +
+        '<p><b>Tips praktis:</b></p><ul class="tips">' + t.tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    }).join('<hr style="border:0;border-top:1px solid var(--garis);margin:12px 0">');
+
+    tampilAnalisa();
+    window.scrollTo(0, 0);
+  }
+
+  $('btnUlang').onclick = function () { if (confirm('Mulai tes dari awal? Jawaban sebelumnya akan dihapus.')) { localStorage.removeItem(SIMPAN); localStorage.removeItem(SIMPAN + '.hasil'); mulai(false); } };
+  $('btnSalin').onclick = function () {
+    var h = hitung();
+    var teks = 'Tes Tipe Healing & Liburan: ' + h.seri.map(function (k) { return TIPE[k].nama; }).join(' & ') + '\n' +
+      URUT_TIPE.map(function (k) { return TIPE[k].nama + ': ' + h.persen[k] + '%'; }).join('\n');
+    if (navigator.clipboard) navigator.clipboard.writeText(teks).then(function () { toast('Hasil disalin.'); }, function () { toast('Gagal menyalin.'); });
+    else toast('Browser tidak mendukung salin.');
+  };
+
+  // ---------- mulai ----------
+  var tersimpan = ambilJSON(SIMPAN);
+  if (tersimpan && tersimpan.jawab) {
+    jawab = tersimpan.jawab; i = Math.min(tersimpan.i || 0, SOAL.length - 1);
+    if (jawab.every(function (x) { return x != null; }) && ambilJSON(SIMPAN + '.hasil')) { tampilHasil(); }
+    else if (jawab.some(function (x) { return x != null; })) { mulai(true); }
+  }
+
+  // ---------- banner berganti (carousel) ----------
+  var GH = 'https://amajing-grace-2026.github.io/';
+  var SLIDES = [
+    { gambar: 'ads/a.jpg', url: GH + 'Gamebalap/', nama: 'Neon Rush' },
+    { gambar: 'ads/b.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/c.jpg', url: GH + 'ti35-1ipi-t3en/', nama: 'Toko Komputer' },
+    { gambar: 'ads/d.jpg', url: GH + 'wm9d-83sq-y1cx/', nama: 'Amajing Defender' },
+    { gambar: 'ads/e.jpg', url: GH + '5gcx-64k1-i1w1/', nama: 'Ojek Hujan' },
+    { gambar: 'ads/f.jpg', url: GH + 'dunia-awal/', nama: 'Dunia Awal' },
+    { gambar: 'ads/g.jpg', url: GH + 'ul8v-ddod-vdh3/', nama: 'Warung Kopi Naik Kelas' },
+    { gambar: 'ads/h.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/i.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/j.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/k.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal (semua game)' }
+  ];
+  var JEDA_MS = 3000;
+  function buatCarousel(el) {
+    var track = document.createElement('div'); track.className = 'track';
+    var dots = document.createElement('div'); dots.className = 'dots';
+    SLIDES.forEach(function (s) {
+      var a = document.createElement('a');
+      a.className = 'slide'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', s.nama);
+      var img = document.createElement('img'); img.src = s.gambar; img.alt = s.nama;
+      a.appendChild(img); track.appendChild(a);
+    });
+    SLIDES.forEach(function (s, k) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Banner ' + (k + 1) + ': ' + s.nama);
+      b.onclick = function () { pindah(k, false); jeda(); };
+      dots.appendChild(b);
+    });
+    el.appendChild(track); el.appendChild(dots);
+    var idx = 0, timer = null;
+    function lebar() { return track.clientWidth || 1; }
+    function tandai() { Array.prototype.forEach.call(dots.children, function (b, j) { b.classList.toggle('on', j === idx); }); }
+    function pindah(k, instan) {
+      idx = k;
+      track.scrollTo({ left: k * lebar(), behavior: instan ? 'auto' : 'smooth' });
+      tandai();
+    }
+    function nyalakan() {
+      timer = setInterval(function () {
+        var next = (idx + 1) % SLIDES.length;
+        pindah(next, next === 0);
+      }, JEDA_MS);
+    }
+    function jeda() { clearInterval(timer); nyalakan(); }
+    track.addEventListener('scroll', function () {
+      var k = Math.round(track.scrollLeft / lebar());
+      if (k !== idx && k >= 0 && k < SLIDES.length) { idx = k; tandai(); }
+    }, { passive: true });
+    track.addEventListener('pointerdown', jeda, { passive: true });
+    tandai(); nyalakan();
+  }
+  buatCarousel($('kar1'));
+  buatCarousel($('kar2'));
+
+  // ---------- bagikan ----------
+  var URL_SITUS = location.href.split('#')[0];
+  var TEKS_SHARE = 'Coba "Tes Tipe Healing & Liburan" — 20 soal, tahu gaya liburanmu: Pencari Sunyi, Pemburu Kafe, Pejalan Pantai, atau Penjelajah Kota. Coba juga yuk!';
+  function bagikan() {
+    if (navigator.share) {
+      navigator.share({ title: 'Tes Tipe Healing & Liburan', text: TEKS_SHARE, url: URL_SITUS }).catch(function () {});
+    } else {
+      salinLink();
+    }
+  }
+  function salinLink() {
+    var teks = TEKS_SHARE + ' ' + URL_SITUS;
+    if (navigator.clipboard) navigator.clipboard.writeText(teks).then(function () { toast('Link dan teks disalin.'); }, function () { toast('Gagal menyalin.'); });
+    else toast('Browser tidak mendukung salin.');
+  }
+  $('btnShare').onclick = bagikan;
+  $('btnSalinLink').onclick = salinLink;
+  $('btnWa').href = 'https://wa.me/?text=' + encodeURIComponent(TEKS_SHARE + ' ' + URL_SITUS);
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>
