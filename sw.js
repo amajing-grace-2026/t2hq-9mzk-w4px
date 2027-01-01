@@ -1,6 +1,6 @@
 // Service worker Tes Tipe Healing & Liburan — jaringan dulu, cache cadangan saat offline.
 // Naikkan CACHE setiap rilis.
-const CACHE = 'tes-healing-liburan-v6';
+const CACHE = 'tes-healing-liburan-v7';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './favicon-32.png'];
 
 self.addEventListener('install', e => {
